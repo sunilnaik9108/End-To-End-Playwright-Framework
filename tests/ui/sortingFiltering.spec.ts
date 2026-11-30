@@ -23,6 +23,9 @@ test('SORT_001 - Verify products sorted by Name A to Z @smoke @regression', asyn
     // Select Name (A to Z)
     await inventoryPage.sortProducts('Name (A to Z)');
 
+    // Verify selected sorting option
+    await expect(inventoryPage.sortDropdown).toHaveValue('az');
+
     // Get product names after sorting
     const productNames = await inventoryPage.productNames.allTextContents();
 
