@@ -1,0 +1,6 @@
+{
+    "id": 1,
+    "title": "Updated Playwright Title",
+    "body": "Updated post body using PUT request",
+    "userId": 1
+}

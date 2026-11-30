@@ -1,0 +1,30 @@
+{
+  "name": "end-to-end-playwright-framework",
+  "version": "1.0.0",
+  "description": "Industry-style Playwright automation framework using TypeScript",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:api:dev": "cross-env APP_ENV=dev playwright test tests/api",
+    "test:api:qa": "cross-env APP_ENV=qa playwright test tests/api",
+    "test:api:prod": "cross-env APP_ENV=prod playwright test tests/api",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "cross-env": "^10.1.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "dotenv": "^18.0.10"
+  }
+}
