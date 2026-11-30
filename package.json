@@ -7,7 +7,7 @@
     "test": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
     "test:regression": "playwright test --grep @regression",
-    "test:chromium": "playwright test --project=chromium",
+    "test:chromium": "playwright test --project=chromium --project=chromium-auth",
     "test:firefox": "playwright test --project=firefox",
     "test:webkit": "playwright test --project=webkit",
     "test:api:dev": "cross-env APP_ENV=dev playwright test tests/api",

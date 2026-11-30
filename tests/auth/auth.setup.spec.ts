@@ -1,10 +1,11 @@
-
 import { test as setup, expect } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
 
 const authFile = 'playwright/.auth/user.json';
 
 setup('FIXTURE_003 - Authenticate user and save storage state', async ({ page }) => {
 
+    await mkdir('playwright/.auth', { recursive: true });
     // Navigate to SauceDemo
     await page.goto('/');
 

@@ -1,5 +1,6 @@
 
 import { test as setup, expect } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { credentials } from '../../test-data/credentials';
 
@@ -24,6 +25,7 @@ for (const user of users) {
 
     setup(`AUTH_SETUP - Authenticate ${user.name}`, async ({ page }) => {
 
+        await mkdir(authDirectory, { recursive: true });
         // Navigate to SauceDemo
         await page.goto('/');
 

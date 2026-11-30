@@ -44,42 +44,52 @@ export default defineConfig({
 
 
 
+
 projects: [
-{
+  // Project 1: Generate authentication states
+  {
     name: 'setup',
     testMatch: /(?:auth\.setup\.spec|multipleUsers\.setup)\.ts$/,
-    use: {
-        ...devices['Desktop Chrome']
-    }
-},
-  {
-    name: 'chromium',
-    testIgnore: /(?:auth\.setup\.spec|multipleUsers\.setup)\.ts$/,
     use: {
       ...devices['Desktop Chrome']
     }
   },
-  {
-    name: 'firefox',
-    testIgnore: /auth\.setup\.spec\.ts/,
-    use: {
-      ...devices['Desktop Firefox']
-    }
-  },
-  {
-    name: 'webkit',
-    testIgnore: /auth\.setup\.spec\.ts/,
-    use: {
-      ...devices['Desktop Safari']
-    }
-  },
+
+  // Project 2: Normal Chromium tests
+ {
+  name: 'chromium',
+  testIgnore: /(?:auth\.setup\.spec\.ts|multipleUsers\.setup\.ts|authenticatedUser\.spec\.ts|authenticationFixtures\.spec\.ts|authenticatedState\.spec\.ts)$/,
+  use: {
+    ...devices['Desktop Chrome']
+  }
+},
+
+  // Project 3: Authenticated Chromium tests
   {
     name: 'chromium-auth',
-    testIgnore: /auth\.setup\.spec\.ts/,
+    testMatch: /(?:authenticatedUser|authenticationFixtures|authenticatedState)\.spec\.ts$/,
     dependencies: ['setup'],
     use: {
       ...devices['Desktop Chrome'],
       storageState: 'playwright/.auth/user.json'
+    }
+  },
+
+  // Project 4: Firefox tests
+  {
+    name: 'firefox',
+    testIgnore: /(?:auth\.setup\.spec|multipleUsers\.setup)\.ts$/,
+    use: {
+      ...devices['Desktop Firefox']
+    }
+  },
+
+  // Project 5: WebKit tests
+  {
+    name: 'webkit',
+    testIgnore: /(?:auth\.setup\.spec|multipleUsers\.setup)\.ts$/,
+    use: {
+      ...devices['Desktop Safari']
     }
   }
 ],
