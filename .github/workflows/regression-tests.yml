@@ -1,0 +1,48 @@
+﻿name: Playwright Regression Tests
+
+on:
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+  schedule:
+    - cron: '0 18 * * 1-5'
+
+jobs:
+  regression-tests:
+    name: Run Regression Tests on All Browsers
+    runs-on: ubuntu-latest
+
+    env:
+      CI: true
+      APP_ENV: dev
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Run regression tests
+        run: npm run test:regression -- --project=chromium --project=firefox --project=webkit
+
+      - name: Upload regression test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-regression-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
